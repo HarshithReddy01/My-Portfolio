@@ -1,0 +1,68 @@
+.marquee {
+  position: relative;
+  overflow: hidden;
+  padding: 1.2rem 0;
+  background: var(--forest);
+  color: var(--paper);
+  border-block: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.marquee::before,
+.marquee::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  z-index: 1;
+  width: clamp(2rem, 8vw, 7rem);
+  pointer-events: none;
+}
+
+.marquee::before {
+  left: 0;
+  background: linear-gradient(90deg, var(--forest), transparent);
+}
+
+.marquee::after {
+  right: 0;
+  background: linear-gradient(270deg, var(--forest), transparent);
+}
+
+.track {
+  display: flex;
+  width: max-content;
+  animation: scroll 46s linear infinite;
+}
+
+.marquee:hover .track {
+  animation-play-state: paused;
+}
+
+.group {
+  display: flex;
+  align-items: center;
+}
+
+.item {
+  display: inline-flex;
+  align-items: center;
+  gap: 2.4rem;
+  padding-right: 2.4rem;
+  font-family: var(--font-serif);
+  font-size: clamp(1.2rem, 2.3vw, 1.85rem);
+  font-style: italic;
+  font-weight: 340;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+
+.star {
+  color: var(--gold-2);
+  flex-shrink: 0;
+}
+
+@keyframes scroll {
+  to {
+    transform: translateX(-50%);
+  }
+}

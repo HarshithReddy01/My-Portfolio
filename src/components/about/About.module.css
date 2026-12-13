@@ -1,0 +1,240 @@
+.about {
+  padding-block: var(--section) calc(var(--section) * 0.5);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+  align-items: start;
+  gap: clamp(2.5rem, 6vw, 6rem);
+}
+
+.bio {
+  display: grid;
+  gap: 1.25rem;
+  max-width: 40rem;
+  margin-top: 2.25rem;
+  font-size: 1.07rem;
+  line-height: 1.75;
+  color: var(--ink-2);
+}
+
+.first::first-letter {
+  float: left;
+  padding: 0.06em 0.12em 0 0;
+  font-family: var(--font-serif);
+  font-size: 4.6em;
+  font-weight: 340;
+  font-style: italic;
+  line-height: 0.82;
+  color: var(--forest);
+}
+
+.card {
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  background: var(--paper-raised);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-soft);
+}
+
+.medallion {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 5 / 4;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 40%, var(--forest-3), var(--forest) 70%);
+  color: var(--paper);
+}
+
+.withPortrait {
+  aspect-ratio: 4 / 5;
+  background: var(--sage);
+}
+
+.portrait {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 26%;
+  transition: transform 1.4s var(--ease-out);
+}
+
+.card:hover .portrait {
+  transform: scale(1.03);
+}
+
+.portraitShade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(17, 26, 21, 0) 58%, rgba(17, 26, 21, 0.72));
+  pointer-events: none;
+}
+
+.ring {
+  position: absolute;
+  width: 56%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 1px solid rgba(236, 220, 181, 0.4);
+  box-shadow:
+    0 0 0 14px rgba(236, 220, 181, 0.05),
+    0 0 0 28px rgba(236, 220, 181, 0.03);
+  animation: breathe 6s ease-in-out infinite;
+}
+
+.monogram {
+  position: relative;
+  z-index: 1;
+  font-family: var(--font-serif);
+  font-size: clamp(4rem, 8vw, 6rem);
+  font-style: italic;
+  font-weight: 330;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: var(--paper);
+}
+
+.medallionCaption {
+  position: absolute;
+  left: 1.35rem;
+  right: 1.35rem;
+  bottom: 1.1rem;
+  z-index: 1;
+  display: grid;
+  gap: 0.15rem;
+  font-size: 0.7rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gold-soft);
+}
+
+.medallionCaption strong {
+  font-family: var(--font-serif);
+  font-size: 1.45rem;
+  font-weight: 420;
+  letter-spacing: -0.01em;
+  text-transform: none;
+  color: var(--paper);
+}
+
+.facts {
+  display: grid;
+  padding: 0.4rem 1.6rem 1.2rem;
+}
+
+.fact {
+  display: grid;
+  grid-template-columns: 6.5rem minmax(0, 1fr);
+  gap: 1rem;
+  padding: 0.85rem 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 0.95rem;
+  line-height: 1.45;
+}
+
+.fact:last-child {
+  border-bottom: 0;
+}
+
+.fact dt {
+  padding-top: 0.15rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+.fact dd {
+  color: var(--ink);
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1px;
+  max-width: 40rem;
+  margin-top: clamp(2.25rem, 4vw, 3rem);
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--line);
+  background: var(--line);
+}
+
+.stat {
+  display: grid;
+  align-content: start;
+  gap: 0.5rem;
+  padding: 1.5rem 1.35rem 1.4rem;
+  background: var(--paper-raised);
+}
+
+.stat:hover {
+  background: #fff;
+}
+
+.statValue {
+  font-family: var(--font-sans);
+  font-size: clamp(2.4rem, 4vw, 3.2rem);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: var(--forest);
+}
+
+.statLabel {
+  font-size: 0.95rem;
+  font-weight: 500;
+  line-height: 1.35;
+  color: var(--ink);
+}
+
+.statDetail {
+  font-size: 0.85rem;
+  color: var(--ink-3);
+}
+
+@keyframes breathe {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.04);
+  }
+}
+
+@media (max-width: 960px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .card {
+    max-width: 480px;
+  }
+
+  .stats {
+    max-width: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .stats {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 420px) {
+  .fact {
+    grid-template-columns: 1fr;
+    gap: 0.2rem;
+  }
+
+  .stat {
+    padding: 1.4rem 1.2rem;
+  }
+}

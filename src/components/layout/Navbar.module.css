@@ -1,0 +1,243 @@
+.progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 70;
+  height: 3px;
+  background: linear-gradient(90deg, var(--gold), var(--moss));
+  transform-origin: left center;
+  transform: scaleX(var(--progress, 0));
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s;
+}
+
+.progressVisible {
+  opacity: 1;
+}
+
+.header {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 60;
+  pointer-events: none;
+  transition: transform 0.6s var(--ease-out);
+}
+
+.hidden {
+  transform: translateY(-115%);
+}
+
+.inner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: var(--nav-height);
+}
+
+.pill {
+  display: flex;
+  align-items: center;
+  gap: 0.15rem;
+  padding: 0.35rem;
+  border-radius: 999px;
+  background: rgba(255, 253, 248, 0.9);
+  border: 1px solid var(--line);
+  backdrop-filter: saturate(1.5) blur(16px);
+  -webkit-backdrop-filter: saturate(1.5) blur(16px);
+  box-shadow: 0 12px 32px -20px rgba(23, 32, 27, 0.4);
+  pointer-events: auto;
+  transition:
+    background-color 0.4s,
+    box-shadow 0.4s;
+}
+
+.scrolled .pill {
+  background: rgba(255, 253, 248, 0.95);
+  box-shadow: 0 18px 44px -22px rgba(23, 32, 27, 0.5);
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.6rem 1.05rem;
+  border-radius: 999px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  white-space: nowrap;
+  color: var(--ink-2);
+  transition:
+    color 0.3s,
+    background-color 0.3s;
+}
+
+.link:hover {
+  color: var(--ink);
+  background: rgba(23, 32, 27, 0.06);
+}
+
+.contact::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--gold);
+}
+
+.active,
+.active:hover {
+  background: var(--forest);
+  color: var(--paper);
+}
+
+.active.contact::before {
+  background: var(--gold-2);
+}
+
+.burger {
+  position: relative;
+  display: none;
+  width: 48px;
+  height: 48px;
+  margin-left: auto;
+  border-radius: 50%;
+  border: 1px solid var(--line-strong);
+  background: rgba(255, 253, 248, 0.82);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 10px 24px -16px rgba(23, 32, 27, 0.5);
+  pointer-events: auto;
+  transition:
+    border-color 0.4s,
+    background-color 0.4s,
+    color 0.4s;
+}
+
+.burger span {
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  height: 1.5px;
+  border-radius: 2px;
+  background: currentColor;
+  transition:
+    transform 0.5s var(--ease-out),
+    top 0.5s var(--ease-out);
+}
+
+.burger span:first-child {
+  top: 19px;
+}
+
+.burger span:last-child {
+  top: 27px;
+}
+
+.open .burger {
+  color: var(--paper);
+  background: rgba(246, 242, 234, 0.08);
+  border-color: var(--line-light);
+}
+
+.open .burger span:first-child {
+  top: 23px;
+  transform: rotate(45deg);
+}
+
+.open .burger span:last-child {
+  top: 23px;
+  transform: rotate(-45deg);
+}
+
+.drawer {
+  position: fixed;
+  inset: 0;
+  z-index: 55;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 2rem;
+  padding: calc(var(--nav-height) + 1.5rem) var(--gutter) 2.5rem;
+  overflow-y: auto;
+  background: var(--forest);
+  color: var(--paper);
+  clip-path: circle(0 at calc(100% - var(--gutter) - 24px) calc(var(--nav-height) / 2));
+  visibility: hidden;
+  transition:
+    clip-path 0.8s var(--ease-in-out),
+    visibility 0s linear 0.8s;
+}
+
+.drawerOpen {
+  clip-path: circle(160vmax at calc(100% - var(--gutter) - 24px) calc(var(--nav-height) / 2));
+  visibility: visible;
+  transition:
+    clip-path 0.8s var(--ease-in-out),
+    visibility 0s;
+}
+
+.drawerLinks {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.drawerLink {
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+  padding: 0.3rem 0;
+  font-family: var(--font-serif);
+  font-size: clamp(2.1rem, 8.5vw, 3.2rem);
+  font-weight: 360;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  opacity: 0;
+  transform: translateY(26px);
+  transition:
+    opacity 0.5s ease,
+    transform 0.7s var(--ease-out),
+    color 0.3s;
+}
+
+.drawerOpen .drawerLink {
+  opacity: 1;
+  transform: none;
+  transition-delay: calc(0.25s + var(--i) * 0.06s);
+}
+
+.drawerLink:hover,
+.drawerActive {
+  color: var(--gold-2);
+}
+
+.drawerFoot {
+  display: grid;
+  gap: 0.3rem;
+  font-size: 0.9rem;
+  color: rgba(246, 242, 234, 0.72);
+  opacity: 0;
+  transition: opacity 0.5s ease 0.45s;
+}
+
+.drawerOpen .drawerFoot {
+  opacity: 1;
+}
+
+@media (max-width: 900px) {
+  .pill {
+    display: none;
+  }
+
+  .burger {
+    display: inline-block;
+  }
+}
+
+@media (min-width: 901px) {
+  .drawer {
+    display: none;
+  }
+}

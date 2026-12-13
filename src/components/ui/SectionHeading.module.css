@@ -1,0 +1,49 @@
+.heading {
+  display: grid;
+  gap: 1.4rem;
+}
+
+.split {
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  align-items: end;
+  gap: 1.5rem clamp(2rem, 6vw, 6rem);
+}
+
+.title {
+  font-family: var(--font-serif);
+  font-size: var(--fs-h2);
+  font-weight: 380;
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+  max-width: 16ch;
+}
+
+.title em {
+  font-weight: 340;
+  color: var(--gold);
+}
+
+.lead {
+  max-width: 36rem;
+  font-size: var(--fs-lead);
+  line-height: 1.6;
+  color: var(--ink-2);
+}
+
+.dark .title {
+  color: var(--paper);
+}
+
+.dark .title em {
+  color: var(--gold-2);
+}
+
+.dark .lead {
+  color: rgba(246, 242, 234, 0.76);
+}
+
+@media (max-width: 900px) {
+  .split {
+    grid-template-columns: 1fr;
+  }
+}

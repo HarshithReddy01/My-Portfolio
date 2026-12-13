@@ -1,0 +1,137 @@
+.credits {
+  padding-top: clamp(2rem, 4vw, 3rem);
+  border-top: 1px solid var(--line-strong);
+}
+
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem 2.5rem;
+  margin-bottom: 2.25rem;
+}
+
+.kicker {
+  display: block;
+  margin-bottom: 0.6rem;
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gold-ink);
+}
+
+.title {
+  font-family: var(--font-serif);
+  font-size: var(--fs-h3);
+  font-weight: 400;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+}
+
+.title em {
+  font-weight: 350;
+  color: var(--gold);
+}
+
+.text {
+  max-width: 32rem;
+  color: var(--ink-2);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr) minmax(0, 1fr) minmax(0, 1.25fr);
+  gap: 2rem;
+}
+
+.groupTitle {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 1.1rem;
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+.count {
+  display: inline-grid;
+  place-items: center;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 0.4rem;
+  border-radius: 999px;
+  background: var(--paper-2);
+  font-size: 0.7rem;
+  letter-spacing: 0;
+  color: var(--ink-2);
+}
+
+.list {
+  display: grid;
+  gap: 0.8rem;
+}
+
+.students .list {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 1.25rem;
+}
+
+.member {
+  display: grid;
+  gap: 0.1rem;
+  font-size: 0.92rem;
+  line-height: 1.35;
+}
+
+.member strong {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.member span {
+  font-size: 0.8rem;
+  color: var(--ink-3);
+}
+
+.owner {
+  margin: -0.5rem -0.65rem;
+  padding: 0.5rem 0.65rem;
+  border-radius: 10px;
+  background: linear-gradient(135deg, rgba(201, 154, 63, 0.24), rgba(201, 154, 63, 0.07));
+}
+
+.owner strong {
+  font-weight: 650;
+  color: var(--forest);
+}
+
+.ownerIcon {
+  color: var(--gold-ink);
+  fill: var(--gold-2);
+}
+
+@media (max-width: 1080px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 420px) {
+  .students .list {
+    grid-template-columns: 1fr;
+  }
+}
